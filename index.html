@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteio de Amigo Secreto</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <div class="min-vh-100 bg-gradient-custom">
+        <div class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-12 col-xl-10">
+                    
+                    <!-- Cabeçalho -->
+                    <div class="text-center mb-5">
+                        <h1 class="display-4 fw-bold text-dark mb-3">
+                            <i class="bi bi-people-fill text-purple me-3"></i>
+                            Sorteio de Amigo Secreto
+                        </h1>
+                        <p class="lead text-muted">Adicione seus amigos e faça o sorteio de forma divertida!</p>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Seção de Adicionar Amigos -->
+                        <div class="col-12 col-md-6">
+                            <div class="card shadow-lg h-100">
+                                <div class="card-header bg-white border-0 pb-0 mt-2">
+                                    <h5 class="card-title mb-2">
+                                        <i class="bi bi-plus-circle-fill text-success me-2"></i>
+                                        Adicionar Amigos
+                                    </h5>
+                                    <p class="card-text text-muted small">Digite o nome dos seus amigos para participar do sorteio</p>
+                                </div>
+                                <div class="card-body input-section">
+                                    <div class="input-group mb-4">
+                                        <input type="text" id="amigo" class="form-control form-control-lg" placeholder="Digite o nome do amigo...">
+                                        <button id="btnAdicionar" class="btn btn-success btn-lg" type="button">
+                                            <i class="bi bi-plus"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="bg-light rounded-3 p-4 lista-container">
+                                        <h6 class="fw-semibold text-dark mb-3">
+                                            <i class="bi bi-people me-2"></i>
+                                            Lista de Amigos:
+                                        </h6>
+                                        <ul id="listaAmigos" class="list-unstyled">
+                                            <!-- Lista será preenchida dinamicamente -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Seção de Sorteio -->
+                        <div class="col-12 col-md-6">
+                            <div class="card shadow-lg h-100">
+                                <div class="card-header bg-white border-0 pb-0 mt-2">
+                                    <h5 class="card-title mb-2">
+                                        <i class="bi bi-shuffle text-primary me-2"></i>
+                                        Realizar Sorteio
+                                    </h5>
+                                    <p class="card-text text-muted small">Clique no botão para sortear o amigo secreto</p>
+                                </div>
+                                <div class="card-body text-center">
+                                    <button id="btnSortear" class="btn btn-primary btn-lg px-5 py-3 mb-4">
+                                        <i class="bi bi-shuffle me-2"></i>
+                                        Sortear Amigo Secreto
+                                    </button>
+
+                                    <div class="resultado-container rounded-3 p-4 mb-4">
+                                        <h6 class="fw-semibold text-dark mb-3">🎁 Resultado do Sorteio:</h6>
+                                        <ul id="resultado" class="list-unstyled">
+                                            <!-- Resultado será exibido aqui -->
+                                        </ul>
+                                    </div>
+
+                                    <button id="novoSorteio" class="btn btn-outline-purple d-none">
+                                        🎲 Fazer Novo Sorteio
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instruções -->
+                    <div class="card shadow-lg mt-4">
+                        <div class="card-header bg-white border-0 text-center">
+                            <h5 class="card-title text-purple mb-0">📋 Como usar</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4 text-center">
+                                <div class="col-12 col-md-4">
+                                    <div class="p-4 bg-success-light rounded-3">
+                                        <div class="fs-1 mb-2">1️⃣</div>
+                                        <h6 class="fw-semibold text-success">Adicione Amigos</h6>
+                                        <p class="small text-muted mb-0">Digite os nomes dos participantes</p>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="p-4 bg-primary-light rounded-3">
+                                        <div class="fs-1 mb-2">2️⃣</div>
+                                        <h6 class="fw-semibold text-primary">Faça o Sorteio</h6>
+                                        <p class="small text-muted mb-0">Clique no botão para sortear</p>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="p-4 bg-purple-light rounded-3">
+                                        <div class="fs-1 mb-2">3️⃣</div>
+                                        <h6 class="fw-semibold text-purple">Veja o Resultado</h6>
+                                        <p class="small text-muted mb-0">Descubra quem foi sorteado!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript customizado -->
+    <script src="./js/script.js"></script>
+</body>
+</html>
