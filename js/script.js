@@ -56,7 +56,7 @@ function sortearAmigo() {
   resultado.innerHTML = ""
   limparMensagem()
 
-  if (listaDeAmigos.length < 1) {
+  if (listaDeAmigos.length < 3) {
     mostrarMensagem("Adicione pelo menos 3 amigos para sortear!", "erro")
     return
   }
